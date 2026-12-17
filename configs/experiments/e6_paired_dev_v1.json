@@ -1,0 +1,76 @@
+{
+  "schema": "e6_paired_development_v1",
+  "phase": "P4.2",
+  "purpose": "DEVELOPMENT pilot only, not held-out main benchmark",
+  "generation": {
+    "seed": 42,
+    "cases_per_map": 2,
+    "shortest_path_steps": [
+      10,
+      40
+    ],
+    "selection": "fixed seed, reachable pairs in largest connected component"
+  },
+  "cases": [
+    {
+      "scenario_id": "movingai_01_01_s42",
+      "source": "movingai",
+      "map": "data/external/movingai/maze-32-32-2.map",
+      "map_sha256": "5c549328775ce530072cb05eda8f9010235a7e29294806d6aebb0ad667479cd3",
+      "start": [
+        1.5,
+        3.5
+      ],
+      "goal": [
+        20.5,
+        4.5
+      ],
+      "offline_shortest_steps": 26
+    },
+    {
+      "scenario_id": "movingai_01_02_s42",
+      "source": "movingai",
+      "map": "data/external/movingai/maze-32-32-2.map",
+      "map_sha256": "5c549328775ce530072cb05eda8f9010235a7e29294806d6aebb0ad667479cd3",
+      "start": [
+        1.5,
+        26.5
+      ],
+      "goal": [
+        6.5,
+        13.5
+      ],
+      "offline_shortest_steps": 26
+    },
+    {
+      "scenario_id": "slam_02_01_s42",
+      "source": "slam",
+      "map": "results/benchmark_v01/cache/fr079_free0.25_ds3.npy",
+      "map_sha256": "7362aae920fc19fc1107563fb93af7ae404a83c41aa9f6e074c56d76631a8c70",
+      "start": [
+        172.5,
+        94.5
+      ],
+      "goal": [
+        166.5,
+        75.5
+      ],
+      "offline_shortest_steps": 25
+    },
+    {
+      "scenario_id": "slam_02_02_s42",
+      "source": "slam",
+      "map": "results/benchmark_v01/cache/fr079_free0.25_ds3.npy",
+      "map_sha256": "7362aae920fc19fc1107563fb93af7ae404a83c41aa9f6e074c56d76631a8c70",
+      "start": [
+        182.5,
+        119.5
+      ],
+      "goal": [
+        178.5,
+        98.5
+      ],
+      "offline_shortest_steps": 25
+    }
+  ]
+}

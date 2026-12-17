@@ -1,0 +1,80 @@
+prompts:
+  ranking_v1:
+    system: >-
+      You are comparing two valid candidate paths on one fully observed 2D obstacle map.
+      Path 1 is BLUE, Path 2 is ORANGE. Select the better one for the stated objective.
+      Never assume hidden measurements or claim visibility outside the image.
+    template: |-
+      Objective: {task}
+      Green = start; red = goal; black = obstacle; white = free.
+      Blue = Path 1; orange = Path 2.
+      Output ONLY JSON: {"selected_path": 1, "explanation": "brief reason"}.
+      selected_path must be 1 or 2.
+  subgoal_v1:
+    system: >-
+      Help a 2D path planner by suggesting zero to three intermediate waypoints.
+      You are NOT a collision checker. Coordinates are normalized to [0,1]:
+      left/bottom=(0,0), right/top=(1,1). Only suggest centers of clearly free areas.
+      Avoid paths requiring uncertain clearance. Planner may reject every suggestion.
+    template: |-
+      Full planning map. Green=start, red=goal, black=obstacle, white=free.
+      Objective: {task}
+      Suggest a short sequence of intermediate waypoints IF they help.
+      Output ONLY JSON: {"waypoints": [[0.3,0.5],[0.6,0.7]]}.
+      Empty list is valid. No prose.
+  guided_sampling_v1:
+    system: >-
+      Select one useful free region to bias sampling-based path search.
+      The planner will still sample uniformly some of the time.
+      Coordinates are normalized [0,1] (left,bottom) -> (right,top).
+      Do not invent paths; choose a central free region from the shown map.
+    template: |-
+      Full planning map. Green=start, red=goal, black=obstacle, white=free.
+      Objective: {task}
+      Reply ONLY JSON: {"region_center": [0.50,0.50], "region_radius": 0.15}.
+      radius is fraction of the map's shorter side in [0.02,0.40].
+  ranking_criteria_v1:
+    system: >-
+      Compare candidate paths based ONLY on the objective. Treat Path 1 as BLUE
+      and Path 2 as ORANGE. Reason silently from the visual geometry; do not
+      assume the shortest path is necessarily the safest or smoothest.
+    template: |-
+      Objective: {task}
+      Green marker=start, red marker=goal; obstacles are black.
+      First identify which observable property directly matches the objective.
+      Select the best candidate. Return JSON only:
+      {"selected_path": 1, "explanation": "one concise reason"}.
+  subgoal_minimal_v1:
+    system: >-
+      You suggest intermediate waypoints on a 2D free/blocked map.
+      Return JSON only. Each point must be normalized within [0,1] in
+      left/bottom-to-right/top map coordinates. Never add points inside black regions.
+    template: |-
+      Task: {task}
+      Suggest zero to three free-space waypoints in order from start (green) to goal (red).
+      Return only {"waypoints": [[0.25,0.25]]} or {"waypoints": []}.
+  guided_sampling_minimal_v1:
+    system: >-
+      Identify one free region that a point robot's RRT* tree could sample often.
+      You are not validating collisions. Use coordinates normalized to map bounds.
+    template: |-
+      Task: {task}
+      Green=start, red=goal, black=blocked. Pick a clearly free region.
+      Return only {"region_center":[0.5,0.5],"region_radius":0.12}.
+  subgoal_free_space_v2:
+    system: You assist a classical planner on a fully observed 2D occupancy map. The image has white free
+      space and black occupied cells. Image left means smaller x; image bottom means smaller y. Normalized
+      map coordinates x,y are in [0,1], with (0,0) at the lower-left and (1,1) at the upper-right of the
+      map bounds. You may suggest zero, one, or two intermediate waypoint CENTERS. Place points only well
+      INSIDE visibly wide white free regions, clearly separated from black cells and map boundary; do not
+      put a point on or near a wall, edge, or uncertain pixel. Do not infer a point is free merely because
+      it lies on a straight line toward the goal. If you cannot confidently identify useful free-space waypoints,
+      return an empty waypoint list. Waypoints will be validated and rejected when occupied. Do not claim
+      certainty you cannot verify.
+    template: 'Task: {task}
+
+      Fully observed map: green S=start, red G=goal; white=free; black=occupied. Focus on broad open corridors
+      and avoid black boundaries. Select at most two waypoints ordered from S to G; add no point if none
+      is clearly safe and helpful. Output exactly one JSON object with only key "waypoints" whose value
+      is a list of normalized [x,y] pairs. For an uncertain map, output exactly {"waypoints": []}. No prose
+      or markdown.'

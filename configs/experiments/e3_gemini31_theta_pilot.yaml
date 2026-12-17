@@ -1,0 +1,44 @@
+# E3 / M2: VLM-Guided Subgoal Planning — safe, isolated pilot configuration.
+# This is a complete phase2 config for the existing v1.1 fullmap_benchmark runner.
+# No inherited YAML or modifications to the baseline files are required.
+phase2:
+  version: '2.0-pilot-e3-gemini31-theta-v1'
+  seed: 42
+  model_alias: gemini_31_flash_lite
+  strategy: subgoal_guidance
+  # For E3, task is natural-language instruction, not the M1 ranking enum.
+  task: >-
+    Reach the red goal safely while keeping the path short. Suggest zero to
+    three intermediate waypoints only if they appear useful for navigating
+    around obstacles. If no waypoint is needed, output an empty list.
+  planner: theta_star
+  subgoal_prompt_id: subgoal_v1
+  ranking_prompt_id: ranking_v1
+  sampling_prompt_id: guided_sampling_v1
+  ranking_planners: [astar, theta_star, rrt, rrt_star, prm]
+  min_candidate_diversity: 0.25
+  bias_probability: 0.35
+  compare_heuristic_baselines: true
+  image_size: 768
+  max_scenarios: 5
+  max_api_calls: 5
+  save_paths: true
+  save_vlm_inputs: true
+  allow_model_fallback: false
+  output_dir: results/vlm_benchmark/phase2_fullmap/E3_gemini31_theta_pilot_v1
+  datasets:
+    movingai:
+      enabled: true
+      map_names: [maze-32-32-2.map, random-32-32-10.map]
+      scenarios_per_map: 3
+      auto_download: false
+    freiburg_slam:
+      enabled: false
+      sequences: [fr079]
+      scenarios_per_map: 1
+      free_max: 0.25
+      downsample: 3
+      min_goal_distance: 12
+      max_goal_distance: 65
+    generated:
+      enabled: false

@@ -1,0 +1,18 @@
+# Phase 1: explicit opt-in for real API calls; budget prevents accidental bills.
+experiment:
+  name: patheval_pilot_v1
+  dataset: patheval
+  subset: 2D
+  split: test
+  indices: [0, 1, 2, 3, 4]
+  models: [mock_vision]
+  prompts: [patheval_zero_shot_v1, structured_zero_shot_v1, criteria_guided_v1]
+  max_requests: 15
+  max_estimated_cost_usd: null # price needs manual provider tariffs
+  image_root: null # optional local copy of PathEval combined_images/
+  output_dir: results/vlm_benchmark/phase1
+  allow_descriptor_assisted: false
+  request_cache: true
+  save_input_images: false
+  save_raw_responses: false # may contain sample content; opt in if needed
+  revision_tag: '' # dataset revision pin (optional)

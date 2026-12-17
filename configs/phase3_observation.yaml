@@ -1,0 +1,18 @@
+# Phase 3 P3.1 DEVELOPMENT-only sensor specification (grid cells / degrees).
+# No VLM calls, no local planner, no belief map fusion yet.
+phase3_observation:
+  robot_profile: point
+  max_range_cells: 8.0
+  angular_resolution_deg: 1.0
+  sensor_variants:
+    range_limited_360:
+      fov_deg: 360.0
+    directional_120:
+      fov_deg: 120.0
+  collision_semantics:
+    unknown_is_free: false
+    true_map_visible_only_to: [simulator, sensor]
+  observation_legend:
+    unknown: -1
+    free: 0
+    occupied: 1

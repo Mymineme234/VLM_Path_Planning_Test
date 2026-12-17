@@ -1,0 +1,97 @@
+# configs/benchmark_v01.yaml — experimental matrix, NOT only a single seed.
+benchmark:
+  name: benchmark_v01
+  version: '2.0'
+  seed: 42
+
+dataset:
+  name: multi_dataset
+  split: test
+  # PathEval is image-based VLM path comparison and is handled in notebook 04.
+  planner_sources: [generated_v01, movingai, freiburg_slam]
+
+planners: [astar, dijkstra, theta_star, rrt, rrt_star, informed_rrt_star, prm, prm_star]
+vlm: {enabled: false}
+integration: {enabled: false}
+
+# Larger settings can take hours. Failures remain in the denominator.
+experiments:
+  selected_preset: smoke  # smoke | report | stress
+  presets:
+    smoke:  {generated_per_family: 2, movingai_per_map: 3, slam_per_map: 1, stochastic_repeats: 1, online_per_family: 1, max_runs: 0}
+    report: {generated_per_family: 12, movingai_per_map: 18, slam_per_map: 8, stochastic_repeats: 5, online_per_family: 4, max_runs: 0}
+    stress: {generated_per_family: 60, movingai_per_map: 100, slam_per_map: 30, stochastic_repeats: 5, online_per_family: 20, max_runs: 0}
+  movingai_maps:  # Official MAPF map files; auto-download small curated maps.
+    - maze-32-32-2.map
+    - maze-32-32-4.map
+    - random-32-32-10.map
+    - random-32-32-20.map
+    - room-32-32-4.map
+    - den312d.map         # compact game-derived map
+    - warehouse-10-20-10-2-1.map
+  slam_sequences: [fr079, intel, mit]
+  slam_processing:
+    free_max: 0.25       # free<0.25; 0.5 (unknown) considered blocked
+    downsample: 3        # conservative ALL-free pooling
+    min_goal_distance: 12
+    max_goal_distance: 65
+  robot_profiles:
+    point: {shape: point, radius: 0.0, allow_reverse: false, goal_yaw: false}
+    circle_small: {shape: circle, radius: 0.25, allow_reverse: true, goal_yaw: true}
+    circle_large: {shape: circle, radius: 0.6, allow_reverse: true, goal_yaw: true}
+    rectangle_small: {shape: rectangle, width: 0.45, length: 0.6, allow_reverse: true, goal_yaw: true}
+  online:
+    enabled: true
+    # Run online only on generated open/cluttered for credible small experiments.
+    families: [open, cluttered]
+    profiles: [circle_small]
+    planners: [astar, rrt]
+    modes: [reactive_dynamic, reactive_limited, reactive_combined]
+    dt: 0.8
+    max_steps: 180
+    replan_interval: 8
+    max_replans: 45
+    actor_count: 2
+    actor_radius: 0.45
+  # No claim of true SE(2) planning: rectangle uses conservative enclosing circle.
+
+# Preserve advisor metric names and add robot-aware/online evaluations.
+evaluation:
+  metric_protocol: standard_robotics_v2
+  clearance_sampling_step: 0.25
+  validation_sampling_step: 0.10
+  path_quality:
+    length: true
+    clearance: {minimum: true, average: true, maximum: true}
+    turning: {maximum_angle: true, total_turn: true, sharp_turn_count: true}
+    smoothness: {smoothness_cost: true}
+  planner_performance:
+    success: true
+    planning_time: true
+    iterations: true
+    nodes_expanded: true
+    memory: false
+  robot_aware:
+    collision_free: true
+    goal_position_error: true
+    goal_orientation_error: true
+    reverse_distance: true
+    direction_switch_count: true
+    energy_cost_proxy: true   # Uncalibrated grids: NOT physical joules
+  system:
+    task_success: true
+    replanning_count: true
+    vlm_calls: false
+    vlm_latency: false
+    total_runtime: true
+
+output:
+  directory: results/benchmark_v2
+  save_paths: true
+  save_metrics: true
+  save_visualizations: true
+  resume: true
+runtime:
+  num_workers: 1        # Notebook-safe; CPU Python planners are GIL-bound.
+  fail_fast: false
+  cuda_preprocess: true # Optional GPU pooling for SLAM preprocessing only.

@@ -1,0 +1,34 @@
+# E5 -- REAL FULL-MAP PRE-SOLVE PLANNER SELECTION; no oracle, computed paths or
+# planner-result measurements may appear here. Version under source control.
+prompts:
+  planner_selection_direct_v1:
+    system: >-
+      You are a visual pre-solve algorithm selector for a static 2D point-robot.
+      Inspect the map image, objective and enumerated planner names. You must
+      select ONE candidate algorithm BEFORE any planning results exist. Never
+      invent measured path quality, timing, iteration counts or optimality.
+      Return strictly one JSON object and nothing else.
+    template: |-
+      You see the entire planning map (Full-map experiment). Green=S, red=G,
+      black=blocked, white=free. Map geometry and start/goal are in the image.
+      Task: {task}. Objective: {objective}
+      Allowed planner names ONLY: {planners_json}
+      Pre-solve public map descriptors: {features_json}
+      Consider narrow passages, obstacle clutter, route structure and the goal.
+      Select exactly one planner, do not output a path or claim you solved it.
+      Return ONLY: {"selected_planner":"astar","reason":"short explanation"}
+      Replace astar with one of the exact allowed strings.
+  planner_selection_criteria_v1:
+    system: >-
+      Decide which classical planner to RUN, not which already-computed path to
+      accept. The image contains the FULL planning map. Do not assume access
+      to runtime, a portfolio oracle, or any previous planner results. Output JSON only.
+    template: |-
+      Objective: {objective}
+      Candidate algorithms: {planners_json}
+      Valid, pre-solve map features: {features_json}
+      Use visual evidence of density, constrictions and start-to-goal geometry.
+      Prefer reliability first, then the specified path objective. Remember
+      A*/Dijkstra are grid graph search, Theta* uses any-angle visibility,
+      RRT-family samples in continuous space, and PRM-family uses a roadmap.
+      Return exactly: {"selected_planner":"one_exact_candidate_name","reason":"brief visual rationale"}

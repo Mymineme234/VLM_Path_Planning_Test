@@ -1,0 +1,38 @@
+# configs/generation/cluttered.yaml
+
+generator:
+  family: cluttered
+  dimension: 2
+
+map:
+  width: 100.0
+  height: 100.0
+
+obstacles:
+  count:
+    min: 40
+    max: 120
+
+  size:
+    min: 1.0
+    max: 5.0
+
+  shapes:
+    rectangle: 0.30
+    circle: 0.30
+    triangle: 0.20
+    polygon: 0.20
+
+  geometry:
+    convex_ratio: 0.8
+    concave_ratio: 0.2
+
+  min_spacing: 0.5
+
+start_goal:
+  min_distance: 30.0
+  obstacle_clearance: 1.5
+
+generation:
+  max_attempts: 100
+  scenario_attempts: 30

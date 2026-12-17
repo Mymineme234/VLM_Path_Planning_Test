@@ -1,0 +1,64 @@
+# Data, generated results, and local experiment code
+/data/
+/results/
+/tests/
+/tools/
+/_patch_backups/
+/download.py
+/install_phase2_slam_additions.py
+/p5_cohort_guard_fix_v3.py
+/p5_cohort_hotfix_recover.py
+/p5_explain_http400*.py
+/p5_reconcile_uncertain_e2.py
+/p5_terminal_batch_e3_e7*.py
+/MAIN_BENCHMARK_REPOSITORY_AUDIT.md
+/PHASE5_MAIN_BENCHMARK_HANDOFF.md
+
+# Publish only the benchmark notebook
+/notebooks/*
+!/notebooks/02_planner_benchmark_metrics_v2.ipynb
+
+# Python environments, caches, and build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.hf_cache/
+*.egg-info/
+/build/
+/dist/
+/htmlcov/
+.coverage*
+
+# Credentials and local editor settings
+.env
+.env.*
+!.env.example
+.envrc
+.aws/
+.netrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives, backups, and execution artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.bak
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite3-*

@@ -1,0 +1,72 @@
+# configs/datasets.yaml
+
+datasets:
+
+  generated_v01:
+    type: generated
+    root: "data/generated/v01"
+    schema_version: "1.0"
+
+    splits:
+      train: "train"
+      val: "val"
+      test: "test"
+
+
+  patheval:
+    type: external
+    adapter: patheval
+
+    root: "data/external/patheval"
+    processed_root: "data/processed/patheval"
+
+    provider: "huggingface"
+    repo_id: "maghzal/PathEval"
+
+    default_subset: "2D"
+    default_split: "test"
+
+    # Chỉ tải ảnh khi thực sự cần.
+    lazy_images: true
+
+
+  movingai:
+    type: external
+    adapter: movingai
+
+    root: "data/external/movingai"
+    processed_root: "data/processed/movingai"
+
+    auto_download: true
+
+    download:
+      host: "www.movingai.com"
+      base_path: "/benchmarks/mapf"
+
+    default_map: "maze-32-32-2.map"
+    default_scenario: "maze-32-32-2-random-1.scen"
+
+    # MovingAI dùng grid cell làm đơn vị.
+    map_unit: "grid_cell"
+
+
+  freiburg_slam:
+    type: external
+    adapter: freiburg_slam
+
+    root: "data/external/freiburg_slam"
+    processed_root: "data/processed/freiburg_slam"
+
+    auto_download: true
+
+    # Converted occupancy maps từ IR-MCL.
+    download:
+      host: "www.ipb.uni-bonn.de"
+      path: "/html/projects/kuang2023ral/2dslam.zip"
+
+    sequences:
+      - "fr079"
+      - "intel"
+      - "mit"
+
+    map_format: "occupancy_grid"

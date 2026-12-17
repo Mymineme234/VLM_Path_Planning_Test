@@ -1,0 +1,26 @@
+# configs/generation/maze.yaml
+
+generator:
+  family: maze
+  dimension: 2
+
+map:
+  width: 100.0
+  height: 100.0
+
+maze:
+  rows: 20
+  cols: 20
+
+  corridor_width: 3.0
+  wall_thickness: 1.0
+
+  # Tỷ lệ bỏ thêm tường để tạo loop.
+  loop_ratio: 0.10
+
+start_goal:
+  min_distance: 30.0
+  obstacle_clearance: 1.0
+
+generation:
+  max_attempts: 100

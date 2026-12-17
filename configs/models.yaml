@@ -1,0 +1,123 @@
+# Curated, remote-only vision catalog. Every alias is pinned; never substitute providers silently.
+# "enabled" is only permission to try the API; it does not guarantee a free quota or HTTP success.
+# qualification_status is reporting metadata and does not affect the VLM client.
+# Do not put API keys here. Check your account's billing/free-tier limits before a large run.
+models:
+  gemini_31_flash_lite:
+    provider: openai_compatible
+    model_id: gemini-3.1-flash-lite
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    enabled: true  # 10/10 successful image requests in API Gate
+    vision: true
+    qualification_status: pilot_ready
+    timeout_s: 90
+  gemini_35_flash_lite:
+    provider: openai_compatible
+    model_id: gemini-3.5-flash-lite
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    enabled: true  # 10/10 successful image requests in API Gate; pilot-ready
+    vision: true
+    qualification_status: pilot_ready
+    timeout_s: 90
+  gemini_35_flash:
+    provider: openai_compatible
+    model_id: gemini-3.5-flash
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    enabled: false  # 6/7 successful; 429 once, opt in for smaller tests
+    vision: true
+    qualification_status: experimental_rate_limited
+    timeout_s: 90
+  gemini_25_flash_lite_free:
+    provider: openai_compatible
+    model_id: gemini-2.5-flash-lite
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    enabled: false  # previous 404; keep for later recheck
+    vision: true
+    cost_class: free_tier
+    docs: https://ai.google.dev/gemini-api/docs/pricing
+    timeout_s: 90
+  gemini_25_flash_free:
+    provider: openai_compatible
+    model_id: gemini-2.5-flash
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    enabled: false  # not qualified on this account yet
+    vision: true
+    cost_class: free_tier
+    docs: https://ai.google.dev/gemini-api/docs/pricing
+    timeout_s: 90
+  openrouter_gemma4_26b_free:
+    provider: openai_compatible
+    model_id: google/gemma-4-26b-a4b-it:free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    enabled: false  # 0/1 successful, HTTP 429; manual opt-in only
+    vision: true
+    cost_class: zero_price_endpoint
+    docs: https://openrouter.ai/google/gemma-4-26b-a4b-it:free
+    timeout_s: 90
+  openrouter_gemma4_31b_free:
+    provider: openai_compatible
+    model_id: google/gemma-4-31b-it:free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    enabled: false  # not qualified yet
+    vision: true
+    cost_class: zero_price_endpoint
+    docs: https://openrouter.ai/google/gemma-4-31b-it:free
+    timeout_s: 90
+  groq_qwen38_27b:
+    provider: openai_compatible
+    model_id: qwen/qwen3.8-27b
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    enabled: true  # 2/3 image requests succeeded; 429 on third, experimental
+    vision: true
+    qualification_status: experimental_rate_limited
+    timeout_s: 90
+  groq_llama4_scout:
+    provider: openai_compatible
+    model_id: meta-llama/llama-4-scout-17b-16e-instruct
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    enabled: false  # not qualified yet; Groq Qwen tested separately
+    vision: true
+    cost_class: free_plan_limited
+    docs: https://console.groq.com/docs/model/meta-llama/llama-4-scout-17b-16e-instruct
+    timeout_s: 90
+  cloudflare_llama32_vision:
+    provider: openai_compatible
+    model_id: '@cf/meta/llama-3.2-11b-vision-instruct'
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_AUTH_TOKEN
+    enabled: false  # First accept Meta license and independently verify OpenAI image endpoint.
+    vision: true
+    cost_class: daily_free_allocation
+    docs: https://developers.cloudflare.com/workers-ai/models/llama-3.2-11b-vision-instruct/
+    timeout_s: 90
+  openrouter_free_router_smoke_only:
+    provider: openai_compatible
+    model_id: openrouter/free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    enabled: false  # Not benchmark-safe: routed model varies between calls.
+    vision: true
+    cost_class: zero_price_router_dynamic
+    docs: https://openrouter.ai/pricing
+    timeout_s: 90
+  openai_vision_paid_optin:
+    provider: openai_compatible
+    model_id: gpt-4.1-mini
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    enabled: false  # ChatGPT Plus does NOT cover API billing.
+    vision: true
+    cost_class: paid_not_in_plus
+    docs: https://help.openai.com/en/articles/9039756-billing-settings-in-chatgpt-vs-platform
+    timeout_s: 90
+
+  

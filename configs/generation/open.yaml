@@ -1,0 +1,40 @@
+# configs/generation/open.yaml
+
+generator:
+  family: open
+  dimension: 2
+
+map:
+  width: 100.0
+  height: 100.0
+
+obstacles:
+  count:
+    min: 8
+    max: 25
+
+  size:
+    min: 3.0
+    max: 15.0
+
+  shapes:
+    rectangle: 0.25
+    circle: 0.20
+    triangle: 0.15
+    polygon: 0.40
+
+  geometry:
+    convex_ratio: 0.5
+    concave_ratio: 0.5
+
+  min_spacing: 1.0
+
+start_goal:
+  min_distance: 30.0
+  obstacle_clearance: 2.0
+
+generation:
+  max_attempts: 100
+
+  # Retry toàn bộ map nếu scenario không hợp lệ.
+  scenario_attempts: 30

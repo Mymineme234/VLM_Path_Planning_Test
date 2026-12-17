@@ -1,0 +1,36 @@
+# configs/generation/room.yaml
+
+generator:
+  family: room
+  dimension: 2
+
+map:
+  width: 100.0
+  height: 100.0
+
+rooms:
+  count:
+    min: 4
+    max: 12
+
+  size:
+    min: 10.0
+    max: 30.0
+
+  wall_thickness: 1.0
+
+doors:
+  width:
+    min: 2.0
+    max: 5.0
+
+  per_room:
+    min: 1
+    max: 3
+
+start_goal:
+  min_distance: 30.0
+  obstacle_clearance: 1.0
+
+generation:
+  max_attempts: 100

@@ -1,0 +1,64 @@
+# configs/planners.yaml
+# All baseline planners use full-map, static 2D geometry.
+# Length is measured in map units (meters only if map resolution is known).
+
+experiment:
+  seed: 42
+  repeat: 5  # Use multiple random seeds for sampling-based planners.
+
+collision:
+  sample_step: 0.20   # Maximum distance between samples on a segment.
+
+planners:
+  astar:
+    enabled: true
+    resolution: 1.0
+    connectivity: 8
+    max_expansions: 150000
+
+  dijkstra:
+    enabled: true
+    resolution: 1.0
+    connectivity: 8
+    max_expansions: 150000
+
+  theta_star:
+    enabled: true
+    resolution: 1.0
+    connectivity: 8
+    max_expansions: 150000
+
+  rrt:
+    enabled: true
+    max_iterations: 3000
+    step_size: 3.0
+    goal_bias: 0.10
+    goal_tolerance: 3.0
+
+  rrt_star:
+    enabled: true
+    max_iterations: 3500
+    step_size: 3.0
+    goal_bias: 0.08
+    goal_tolerance: 3.0
+    neighbor_radius: 7.0
+
+  informed_rrt_star:
+    enabled: true
+    max_iterations: 3500
+    step_size: 3.0
+    goal_bias: 0.08
+    goal_tolerance: 3.0
+    neighbor_radius: 7.0
+
+  prm:
+    enabled: true
+    num_samples: 300
+    k_neighbors: 12
+    neighbor_backend: auto  # CUDA torch.cdist if installed; otherwise scipy cKDTree
+
+  prm_star:
+    enabled: true
+    num_samples: 300
+    k_factor: 3.0
+    neighbor_backend: auto

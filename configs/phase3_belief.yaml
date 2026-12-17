@@ -1,0 +1,11 @@
+# Development settings for P3.2; not automatically loaded by existing runs.
+phase: P3.2
+observation_schema: phase3_p3.1_v1
+belief_schema: phase3_p3.2_v1
+unknown_value: -1
+free_value: 0
+occupied_value: 1
+conflict_policy: reject   # reject | occupied_wins (strict default)
+planning_unknown_policy: conservative  # conservative | exploratory
+execution_rule: observed_free_only
+# No VLM calls; no mutation of Phase 1-2 settings.

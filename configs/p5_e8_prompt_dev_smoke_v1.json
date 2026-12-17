@@ -1,0 +1,21 @@
+{
+  "schema": "p5_e1e4_dev_matrix_v1",
+  "split": "development",
+  "p53_dir": "results/phase5/p5_3_candidates_v1",
+  "experiments": ["E1", "E2", "E3", "E4"],
+  "e1_split": "train",
+  "e1_subset": "2D",
+  "e1_indices": [0],
+  "families": ["maze"],
+  "cases_per_experiment": 1,
+  "model_aliases": ["gemini_31_flash_lite"],
+  "prompts": {
+    "E1": ["patheval_zero_shot_v1", "structured_zero_shot_v1"],
+    "E2": ["ranking_v1", "ranking_criteria_v1"],
+    "E3": ["subgoal_v1", "subgoal_minimal_v1"],
+    "E4": ["guided_sampling_v1", "guided_sampling_minimal_v1"]
+  },
+  "planner_seeds": [42],
+  "vlm_repeats": 1,
+  "max_jobs": 8
+}

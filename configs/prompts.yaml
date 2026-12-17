@@ -1,0 +1,44 @@
+# Reproduction-inspired prompts. NOT verbatim from PathEval supplementary PDF.
+# All templates must be rendered from prompt_input only; references stay separate.
+prompts:
+  patheval_zero_shot_v1:
+    role: path_selection
+    output_format: text
+    system: 'You evaluate alternative robot routes from an image. Do not invent unseen measurements.'
+    template: |-
+      Scenario: {scenario}
+      The image contains Path 1 on the left and Path 2 on the right.
+      Which route better meets the scenario requirements?
+      Respond using exactly two lines:
+      Answer: Path 1 or Path 2
+      Explanation: one short explanation.
+  structured_zero_shot_v1:
+    role: path_selection
+    output_format: json
+    system: 'Analyze visible paths. Treat numbers and labels in the image carefully. Reply with valid JSON only.'
+    template: |-
+      Scenario: {scenario}
+      Select Path 1 (left) or Path 2 (right) from the image.
+      Reply ONLY with JSON: {"selected_path": 1, "explanation": "reason"}
+      selected_path must be 1 or 2.
+  criteria_guided_v1:
+    role: path_selection
+    output_format: json
+    system: 'Be a careful path evaluator. No hidden ground-truth descriptors are provided.'
+    template: |-
+      Scenario: {scenario}
+      Compare Path 1 (left) and Path 2 (right). Consider path length, obstacle clearance,
+      and turning only insofar as they are relevant to the scenario. Avoid assuming all
+      criteria have equal importance. Reply ONLY as JSON with fields selected_path (1 or 2)
+      and explanation (short string).
+  descriptor_assisted_v1:
+    role: path_selection
+    output_format: json
+    requires_descriptors: true
+    system: 'Choose the more suitable route using the provided visible paths and measured descriptors.'
+    template: |-
+      Scenario: {scenario}
+      The image shows Path 1 (left) and Path 2 (right).
+      Path 1 descriptors: {path_1_descriptors}
+      Path 2 descriptors: {path_2_descriptors}
+      Reply ONLY as JSON with selected_path (1 or 2) and explanation.

@@ -1,0 +1,31 @@
+# configs/generation/dynamics.yaml
+
+dynamics:
+  enabled: false
+
+  # Tỷ lệ obstacle được chuyển thành dynamic.
+  dynamic_ratio: 0.20
+
+  motion_types:
+    linear: 0.40
+    circular: 0.20
+    waypoint: 0.30
+    stochastic: 0.10
+
+  velocity:
+    min: 0.5
+    max: 2.0
+
+  trajectory:
+    waypoint_count:
+      min: 2
+      max: 6
+
+    loop_probability: 0.5
+
+  simulation:
+    time_step: 0.1
+    duration: 60.0
+
+  # Seed riêng để replay đúng chuyển động.
+  seed_offset: 10000

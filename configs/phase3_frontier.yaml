@@ -1,0 +1,12 @@
+phase: P3.3
+frontier_definition: "observed FREE with 4-neighbor UNKNOWN"
+region_connectivity: 4
+reachability_connectivity: 4
+selection_policies:
+  - nearest
+  - information_gain
+information_gain_radius_cells: 4.0
+unknown_policy: conservative
+allow_unknown_execution: false
+source: "P3.2 detached BeliefSnapshot only"
+notes: "No robot motion, API call, hidden truth, goal use, or continuous collision claim"

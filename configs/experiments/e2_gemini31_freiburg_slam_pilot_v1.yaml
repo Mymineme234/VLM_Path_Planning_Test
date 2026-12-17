@@ -1,0 +1,45 @@
+# Freiburg SLAM Phase 2 completion pilot; development data only. No hidden downloads.
+# Do not modify config within a run; output is dedicated to continuous collision v1.3.
+phase2:
+  seed: 42
+  model_alias: gemini_31_flash_lite
+  ranking_prompt_id: ranking_v1
+  subgoal_prompt_id: subgoal_free_space_v2
+  sampling_prompt_id: guided_sampling_v1
+  ranking_planners:
+  - astar
+  - theta_star
+  - prm
+  - rrt_star
+  min_candidate_diversity: 0.25
+  bias_probability: 0.35
+  compare_heuristic_baselines: true
+  image_size: 768
+  max_scenarios: 4
+  max_api_calls: 4
+  save_paths: true
+  save_vlm_inputs: true
+  allow_model_fallback: false
+  datasets:
+    movingai:
+      enabled: false
+      map_names: []
+      scenarios_per_map: 0
+      auto_download: false
+    freiburg_slam:
+      enabled: true
+      sequences:
+      - fr079
+      - intel
+      scenarios_per_map: 2
+      free_max: 0.25
+      downsample: 3
+      min_goal_distance: 12.0
+      max_goal_distance: 65.0
+    generated:
+      enabled: false
+  strategy: candidate_ranking
+  task: shortest
+  planner: theta_star
+  version: 2.0-p2-freiburg-slam-continuous-v1.3-e2
+  output_dir: results/vlm_benchmark/phase2_fullmap/SLAM_E2_gemini31_continuous_v1_3

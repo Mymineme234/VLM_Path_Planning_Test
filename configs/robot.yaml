@@ -1,0 +1,48 @@
+# configs/robot.yaml
+
+robot:
+  name: "default_mobile_robot"
+
+  footprint:
+    # point | circle | rectangle
+    shape: "circle"
+
+    radius: 0.30
+
+    # Dùng khi shape = rectangle.
+    width: 0.45
+    length: 0.60
+
+  kinematics:
+    model: "differential_drive"
+
+    allow_forward: true
+    allow_reverse: true
+
+    max_forward_speed: 1.0
+    max_reverse_speed: 0.5
+
+    max_angular_speed_deg: 90.0
+    min_turning_radius: 0.0
+
+  goal:
+    position_tolerance: 0.10
+    orientation_tolerance_deg: 5.0
+
+  perception:
+    # full_map | limited
+    mode: "full_map"
+
+    range: 5.0
+    field_of_view_deg: 180.0
+
+  energy:
+    model: "simple"
+
+    idle_power_w: 10.0
+
+    forward_energy_per_m: 20.0
+    reverse_energy_per_m: 25.0
+
+    rotation_energy_per_rad: 5.0
+    direction_switch_energy: 2.0

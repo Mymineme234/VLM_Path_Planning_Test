@@ -1,0 +1,82 @@
+# Temporary API Qualification Gate v2. Use only before promoting verified models to models.yaml.
+# No API call without --allow-api. Keys come from environment/getpass, not this file.
+experiment:
+  dataset: patheval
+  subset: 2D
+  split: test
+  prompt_id: patheval_zero_shot_v1
+  delay_seconds: 1.5
+  stop_on_http: [401, 402, 403, 429]
+  max_image_side: 1200
+  max_output_tokens: 200
+  min_http_success_rate: 0.90
+  min_valid_response_rate: 0.90
+  min_trials_for_pass: 8
+  min_total_trials_for_promotion: 20
+  min_distinct_sessions_for_promotion: 2
+  result_root: results/vlm_benchmark/api_gate_v2
+  # These are separate invocations; preferably run rechecks at a different time.
+  stages:
+    gemini_screen:
+      models: [gemini_31_flash_lite, gemini_35_flash_lite, gemini_35_flash]
+      indices: [0,1,2,3,4,5,6,7,8,9]
+      repeats: 1
+      max_requests: 30
+    external_screen:
+      models: [groq_qwen38_27b, openrouter_gemma4_26b_free]
+      indices: [0,1,2,3,4,5,6,7,8,9]
+      repeats: 1
+      max_requests: 20
+    gemini_recheck:
+      models: [gemini_31_flash_lite, gemini_35_flash_lite, gemini_35_flash]
+      indices: [10,11,12,13,14,15,16,17,18,19]
+      repeats: 1
+      max_requests: 30
+    external_recheck:
+      models: [groq_qwen38_27b, openrouter_gemma4_26b_free]
+      indices: [10,11,12,13,14,15,16,17,18,19]
+      repeats: 1
+      max_requests: 20
+
+# In-memory model overlay ONLY. configs/models.yaml remains untouched.
+model_overrides:
+  gemini_31_flash_lite:
+    provider: openai_compatible
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    model_id: gemini-3.1-flash-lite
+    api_key_env: GEMINI_API_KEY
+    enabled: true
+    vision: true
+    timeout_s: 90
+  gemini_35_flash_lite:
+    provider: openai_compatible
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    model_id: gemini-3.5-flash-lite
+    api_key_env: GEMINI_API_KEY
+    enabled: true
+    vision: true
+    timeout_s: 90
+  gemini_35_flash:
+    provider: openai_compatible
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    model_id: gemini-3.5-flash
+    api_key_env: GEMINI_API_KEY
+    enabled: true
+    vision: true
+    timeout_s: 90
+  groq_qwen38_27b:
+    provider: openai_compatible
+    base_url: https://api.groq.com/openai/v1
+    model_id: qwen/qwen3.8-27b
+    api_key_env: GROQ_API_KEY
+    enabled: true
+    vision: true
+    timeout_s: 90
+  openrouter_gemma4_26b_free:
+    provider: openai_compatible
+    base_url: https://openrouter.ai/api/v1
+    model_id: google/gemma-4-26b-a4b-it:free
+    api_key_env: OPENROUTER_API_KEY
+    enabled: true
+    vision: true
+    timeout_s: 90
